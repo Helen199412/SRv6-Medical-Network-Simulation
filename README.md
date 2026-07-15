@@ -47,7 +47,7 @@ SRv6-Medical-Network-Simulation/
 
 ```bash
 # Clone repository
-git clone https://github.com/[your-username]/SRv6-Medical-Network-Simulation.git
+git clone https://github.com/Helen199412/SRv6-Medical-Network-Simulation.git
 cd SRv6-Medical-Network-Simulation
 
 # Install dependencies
