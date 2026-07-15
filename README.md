@@ -1,6 +1,8 @@
 # SRv6-Medical-Network-Simulation
 
-Simulation code (Python numerical simulation + optional NS-3 C++ framework) for the paper: "Optimization of Backbone Networks Based on SRv6 and Deep Reinforcement Learning"
+Numerical simulation code (Python) for the paper: "Optimization of Backbone Networks Based on SRv6 and Deep Reinforcement Learning".
+
+The experiments in this repository are implemented as **numerical simulations based on network parameter models**, consistent with the methodology described in the paper.
 
 ## 📋 Paper Information
 
@@ -12,9 +14,10 @@ Simulation code (Python numerical simulation + optional NS-3 C++ framework) for 
 
 ## 🎯 Research Background
 
-This repository contains the simulation code for evaluating SRv6 (Segment Routing over IPv6) performance in medical university networks with multi-campus and multi-affiliated hospital scenarios (Python numerical simulation, with an optional NS-3 C++ framework).
+This repository contains the simulation code for evaluating SRv6 (Segment Routing over IPv6) performance in medical university networks with multi-campus and multi-affiliated hospital scenarios using Python numerical simulation.
 
 ### Key Scenarios
+
 - **Kunming Medical University**: 3 campuses (Chenggong, Renmin West Road, Pingzheng) + 4 affiliated hospitals
 - **Network Challenges**: Geographical distribution, diverse medical services, high reliability requirements
 
@@ -23,24 +26,22 @@ This repository contains the simulation code for evaluating SRv6 (Segment Routin
 ```
 SRv6-Medical-Network-Simulation/
 ├── src/                          # Source code
-│   ├── sr_v6_simulation.py      # Main Python simulation script
-│   ├── srv6-medical-network-simplified.cc  # NS-3 C++ simulation code
-│   └── result_processor.py # Result processing and visualization
+│   ├── sr_v6_simulation.py       # Main Python numerical simulation script
+│   └── result_processor.py       # Result processing and visualization
 ├── results/                      # Experimental results
-│   ├── scenario1_*.csv         # SRv6 vs MPLS delay comparison
-│   ├── scenario2_*.csv         # Network slice isolation test
-│   └── scenario3_*.csv         # Scalability verification
-├── docs/                        # Documentation
-│   └── NS-3使用指南.md        # NS-3 installation guide (Chinese)
-├── README_images/               # Images for README
-└── README.md                   # This file
+│   ├── scenario1_*.csv           # SRv6 vs MPLS delay comparison
+│   ├── scenario2_*.csv           # Network slice isolation test
+│   └── scenario3_*.csv           # Scalability verification
+├── docs/                         # Documentation
+├── README_images/                # Images for README
+└── README.md                     # This file
 ```
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.8+ (for Python simulation)
-- NS-3.41 (for C++ simulation, optional)
+
+- Python 3.8+
 - Required Python packages: `numpy`, `matplotlib`, `pandas`
 
 ### Running Python Simulation
@@ -63,14 +64,11 @@ python sr_v6_simulation.py
 After running the simulation, you will get:
 
 ```
-SRv6 Medical Network Simulation (Numerical Simulation)
+SRv6骨干网架构优化设计与验证 - 数值仿真
+作者：昆明医科大学 现代教育技术中心
 ==========================================
-Running Scenario 1: Delay Comparison
-  Testing path: Chenggong Campus → First Affiliated Hospital
-  Testing business: HIS
-  SRv6 delay: 5.21 ms
-  MPLS delay: 7.44 ms
-  Improvement: 29.9%
+
+开始运行实验场景1：时延对比
 
 ...
 
@@ -92,6 +90,7 @@ python result_processor.py
 ```
 
 This will generate:
+
 - Delay comparison charts (`delay_comparison.png`)
 - Slice isolation charts (`isolation_degree.png`)
 - Scalability analysis charts (`scalability.png`)
@@ -102,7 +101,8 @@ This will generate:
 
 **Objective**: Verify if SRv6 reduces end-to-end delay compared to traditional MPLS.
 
-**Test Paths** (6 paths covering all campuse to hospitals):
+**Test Paths** (6 paths covering all campuses to hospitals):
+
 1. Chenggong Campus → First Affiliated Hospital (HIS)
 2. Chenggong Campus → Second Affiliated Hospital (PACS)
 3. Chenggong Campus → Third Affiliated Hospital (Remote Consultation)
@@ -111,6 +111,7 @@ This will generate:
 6. Pingzheng Campus → Second Affiliated Hospital (PACS)
 
 **Results**:
+
 - Average delay reduction: **28.0%**
 - Maximum reduction: **35.7%** (Remote Surgery scenario)
 
@@ -121,6 +122,7 @@ This will generate:
 **Objective**: Verify if SRv6 network slicing can effectively isolate medical services.
 
 **Slice Configuration**:
+
 - Slice 1 (HIS): Guaranteed bandwidth 1000 Mbps
 - Slice 2 (PACS): Guaranteed bandwidth 3000 Mbps
 - Slice 3 (Remote Medical): Guaranteed bandwidth 500 Mbps
@@ -128,6 +130,7 @@ This will generate:
 **Test Loads**: 30%, 50%, 70%, 90%
 
 **Results**:
+
 - Under high load (90%), slice isolation reaches **98.92%**
 - Remote medical slice has the highest isolation (average 88.93%)
 
@@ -138,11 +141,13 @@ This will generate:
 **Objective**: Verify if SRv6 architecture is suitable for large-scale multi-campus scenarios.
 
 **Test Scales**:
-- Small: 2 campuse + 2 hospitals (5 nodes)
-- Medium: 3 campuse + 4 hospitals (8 nodes)
-- Large: 5 campuse + 8 hospitals (14 nodes)
+
+- Small: 2 campuses + 2 hospitals (5 nodes)
+- Medium: 3 campuses + 4 hospitals (8 nodes)
+- Large: 5 campuses + 8 hospitals (14 nodes)
 
 **Results**:
+
 - Control plane convergence time < 25ms (14 nodes)
 - Data plane forwarding performance: 72,556 pps (14 nodes)
 
@@ -153,7 +158,7 @@ This will generate:
 ### Table 1: SRv6 vs MPLS Delay Comparison
 
 | Source | Destination | Service | SRv6 Delay (ms) | MPLS Delay (ms) | Improvement (%) |
-|--------|-------------|---------|-------------------|-------------------|-------------------|
+|--------|-------------|---------|-----------------|-----------------|-----------------|
 | Chenggong | First Hospital | HIS | 5.21 | 7.44 | 29.9 |
 | Chenggong | Second Hospital | PACS | 6.27 | 7.98 | 21.5 |
 | Chenggong | Third Hospital | Remote Consultation | 6.11 | 8.56 | 28.6 |
@@ -175,12 +180,14 @@ This will generate:
 ### 1. `sr_v6_simulation.py` (Main Simulation Script)
 
 **Functionality**:
-- Simulates SRv6 and MPLS architectures
+
+- Simulates SRv6 and MPLS architectures using numerical models
 - Generates realistic network topology based on Kunming Medical University
 - Measures delay, throughput, packet loss for 4 types of medical services
 - Outputs results to CSV files
 
 **Key Parameters**:
+
 ```python
 # Topology parameters
 LINK_BANDWIDTH = {
@@ -205,28 +212,10 @@ SERVICES = {
 
 ---
 
-### 2. `srv6-medical-network-simplified.cc` (NS-3 C++ Code)
+### 2. `result_processor.py` (Result Processor)
 
 **Functionality**:
-- Implements SRv6 simulation using standard NS-3 modules
-- Can be compiled and run in real NS-3 environment
-- Provides more accurate results than Python simulation
 
-**Compilation and Running**:
-```bash
-# Copy to NS-3 scratch directory
-cp srv6-medical-network-simplified.cc ~/ns-3.41/scratch/
-
-# Run simulation
-cd ~/ns-3.41
-./ns3 run scratch/srv6-medical-network-simplified
-```
-
----
-
-### 3. `result_processor.py` (Result Processor)
-
-**Functionality**:
 - Reads CSV result files
 - Generates comparison charts
 - Performs statistical analysis
@@ -273,7 +262,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## 🔗 Related Resources
 
 - **CERNET 2026 Annual Conference**: https://www.cernet.edu.cn/
-- **NS-3 Official Website**: https://www.nsnam.org/
 - **SRv6 Network Programming**: RFC 8986
 
 ---
@@ -281,11 +269,11 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## 📝 Changelog
 
 ### Version 1.0 (June 2026)
+
 - Initial release
 - Python numerical simulation code
-- NS-3 C++ simulation code (simplified version)
 - Experimental results (3 scenarios)
-- Documentation (Chinese and English)
+- Documentation
 
 ---
 
@@ -293,8 +281,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 - Kunming Medical University, Modern Educational Technology Center
 - CERNET 32nd Academic Annual Conference Organizing Committee
-- NS-3 Development Team
 
 ---
 
-**Note**: This simulation code is provided for research purposes only. For actual network deployment, please consult with network equipment vendors and professional engineers.
+**Note**: This simulation code is provided for research purposes only. The results are obtained from numerical simulation based on network parameter models. For actual network deployment, please consult with network equipment vendors and professional engineers.

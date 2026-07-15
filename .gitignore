@@ -23,18 +23,6 @@ wheels/
 .installed.cfg
 *.egg
 
-# NS-3
-*.pcap
-*.pcapng
-*.tr
-*.flowmon
-*.xml
-ns-3.*/
-cmake-cache/
-cmake-install/
-.devel*
-run/
-
 # Results (if generated dynamically)
 # results/*.csv
 
