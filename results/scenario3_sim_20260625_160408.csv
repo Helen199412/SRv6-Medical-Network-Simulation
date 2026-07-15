@@ -1,0 +1,4 @@
+scale,nodes,convergence_time,forwarding_performance
+小规模,5,14.49,204844.0
+中规模,8,20.08,124053.0
+大规模,14,24.81,72556.0

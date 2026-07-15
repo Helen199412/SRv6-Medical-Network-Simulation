@@ -1,0 +1,7 @@
+src,dst,traffic_type,srv6_delay,mpls_delay,improvement
+呈贡校区,第一附属医院,HIS,5.21,7.44,29.9
+呈贡校区,第二附属医院,PACS,6.27,7.98,21.5
+呈贡校区,第三附属医院,Telemedicine,6.11,8.56,28.6
+呈贡校区,附属口腔医院,RemoteSurgery,4.48,6.97,35.7
+人民西路校区,第一附属医院,HIS,4.44,6.43,31.0
+平政校区,第二附属医院,PACS,5.92,7.54,21.4
